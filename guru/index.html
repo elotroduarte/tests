@@ -1,1 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué tipo de gurú será usted?</title>
+<meta name="description" content="Cinco preguntas para descubrir en qué se especializará su canal de gurú de internet.">
+<meta property="og:title" content="¿Qué tipo de gurú será usted?">
+<meta property="og:description" content="Cinco preguntas para descubrir en qué se especializará su canal de gurú de internet.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#e8ecf0; --card:#ffffff; --ink:#111b26; --muted:#56636f; --line:#c9d1d9;
+  --accent:#b3261e; --accent-ink:#ffffff; --pick:#fbeceb;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0e161e; --card:#17222d; --ink:#e7ecf1; --muted:#9aa8b5; --line:#2c3b49;
+    --accent:#ff7468; --accent-ink:#1a0b09; --pick:#2b1f22;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  display:flex;justify-content:center;padding:28px 16px 40px}
+main{width:100%;max-width:640px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.15;font-weight:700;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 22px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.count{color:var(--muted);font-size:14px;margin:0 0 18px}
+h2{font-size:20px;line-height:1.35;font-weight:600;margin:0 0 18px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{width:100%;text-align:left;font:inherit;color:inherit;background:transparent;
+  border:1.5px solid var(--line);border-radius:8px;padding:13px 14px;cursor:pointer;
+  display:flex;gap:12px;align-items:flex-start;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible,.back:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.sel{border-color:var(--accent);background:var(--pick)}
+.letter{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;
+  display:grid;place-items:center;font-weight:600;font-size:14px;margin-top:1px}
+.opt.sel .letter{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stamp{display:inline-block;font-size:clamp(22px,5.5vw,30px);line-height:1.15;font-weight:700;
+  color:var(--accent);border:3px solid var(--accent);border-radius:6px;padding:8px 14px;
+  transform:rotate(-2deg);margin:4px 0 18px}
+.score{color:var(--muted);margin:0 0 14px;font-size:15px}
+.text{margin:0 0 22px;max-width:60ch}
+.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;
+  border-radius:8px;padding:12px 20px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.back{display:inline-block;margin-top:20px;color:var(--muted);font-size:15px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.bar i,.opt{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>¿Qué tipo de gurú será usted?</h1>
+  <p class="sub">Cinco preguntas para descubrir en qué se especializará su canal de gurú de internet.</p>
 
+  <section class="card" id="quiz" aria-live="polite">
+    <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+    <p class="count" id="count"></p>
+    <h2 id="q"></h2>
+    <ul class="opts" id="opts"></ul>
+  </section>
+
+  <section class="card" id="result" hidden aria-live="polite">
+    <div class="stamp" id="level"></div>
+    <p class="score" id="score"></p>
+    <p class="text" id="text"></p>
+    <button class="btn" id="again" type="button">Hacer el test de nuevo</button>
+  </section>
+
+  <a class="back" href="../">Ver más tests</a>
+</main>
+<script data-goatcounter="https://elotroduarte.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* ============================================================
+   TEXTOS DEL TEST: aquí puede editar preguntas, respuestas y
+   resultados. Respete las comillas " " y las comas al final
+   de cada elemento.
+   Las respuestas van en orden: la primera vale 1 punto (A),
+   la segunda 2 puntos (B) y la tercera 3 puntos (C).
+   ============================================================ */
+var QUESTIONS = [
+  { q: "Usted duerme plácidamente en su cama, sueña con lo que sea que usted sueñe y de pronto despierta. Es día laboral y tiene que correr porque tiene que estar en su trabajo puntual. Le queda poco tiempo y tiene que elegir. De estas opciones, ¿qué es lo que sí o sí hace antes de irse?",
+    a: [
+      "Tomar su licuado, jugo, cucharada de cúrcuma y cucharada de aceite de hígado de bacalao noruego y vinagre de manzana.",
+      "Perfume, loción, crema de cara y cuerpo, pulserita de cuero, collar de oro blanco…",
+      "Cable para conectar el teléfono, batería externa, reloj inteligente, audífonos inalámbricos."
+    ] },
+  { q: "Despierta usted, pero ahora es un nuevo día: es sábado. ¿Cuál de estas se acerca más a su rutina?",
+    a: [
+      "…hace un saludo al sol, hace las respiraciones de cobra madrugadora y corre a la ventana a arrancar algunas hierbas salvajes para hacerse un licuado verde.",
+      "…se quita el antifaz de seda, se descobija de sus sábanas de 300 hilos egipcios, se pone su albornoz y se dirige a preparar el baño.",
+      "…deja que la voz de su asistente virtual le recite la frase destacada, el clima y las noticias más relevantes según su ubicación. Luego, con un comando, comienza a sonar su lista de canciones de fin de semana."
+    ] },
+  { q: "Le invitan a una fiesta para celebrar el cumpleaños de un primo lejano de quien usted se acuerda poco. Por lo mismo se le complica elegir el regalo, así que va por algo genérico. En ese caso, ¿qué suele comprar?",
+    a: [
+      "Una planta en su macetita, un elemento decorativo, un espejito, quizá algo con tintes regionales: repujados de Tlaxcala, un alebrije o una ollita de barro negro.",
+      "Un buen vino o alguna bebida espirituosa; o mejor una lata de productos finos de conserva, o unas galletas de alta cocina.",
+      "Vámonos por un crédito en alguna tienda electrónica, o una suscripción a algún servicio digital, un audiolibro, o una novedad digna de la plaza de la tecnología."
+    ] },
+  { q: "En el trabajo le toca hacer una presentación ante el equipo y varias personas más. ¿Cómo resuelve usted ese desafío?",
+    a: [
+      "Usted confía en su oratoria, en su capacidad persuasiva. Traerá algún objeto o material de apoyo, pero lo suyo es la palabra.",
+      "Usted prepara una presentación bastante sólida del viejo y confiable PowerPoint. Diapositivas animadas, quizá algún efecto, y sabe que el verbo y la palabra son el combo ganador.",
+      "Inteligencia artificial, para qué te quiero: con la ayuda de alguno de estos modelos y herramientas, y aunque implique secar un lago, crea una presentación inmersiva casi 3D."
+    ] },
+  { q: "Haga un poco de futurología. Ha llegado usted al final de su vida laboral, es momento de vivir el retiro. Imaginemos que no hay crisis de pensiones ni crisis ambiental. Usted puede retirarse como en las películas. ¿Cuál sería su actividad preferida?",
+    a: [
+      "La recolección de hongos, el avistamiento de aves.",
+      "La colección de estampillas, miniaturas, accesorios, etc.",
+      "El armado de modelos de robótica, quizá la fotografía telescópica, o el manejo de drones."
+    ] }
+];
+
+/* RESULTADOS: "max" es el puntaje máximo que corresponde a cada uno.
+   Con 5 preguntas el total va de 5 a 15:
+   hasta 8 = primer resultado, de 9 a 11 = segundo, de 12 a 15 = tercero. */
+var RESULTS = [
+  { max: 8, level: "Gurú del fitness y la vida sana",
+    text: "Usted es un gurú de internet especializado en fitness y la vida sana. Usted sabe realmente cuáles son las semillas y las hierbas realmente desinflamatorias, la cantidad de horas en las que se tiene que asolear y dormir y volverse a asolear durmiendo. No hay ejercicio que no conozca, por lo que le recomendamos que no se limite a la hora de exhibir lo torneado o lo torneable de su cuerpo y lo torneado y torneable de su mente." },
+  { max: 11, level: "Gurú de los bienes raíces y el lujo",
+    text: "Usted es un gurú de internet especializado en los bienes raíces y el lujo vario. Usted no merece abundancia, usted genera abundancia. Tiene tips, información, corazonadas y estrategias para multiplicar los panes, los peces, las bolsas de alta gama, los relojes de lujo y las ediciones limitadas de cualquier tipo de objeto. Le recomendamos nunca salir de casa con calcetines, sobre todo si trae mocasines, y no olvidar perfumar también el pañuelo de bolsillo." },
+  { max: 15, level: "Gurú de la tecnología y la vanguardia",
+    text: "Usted es un gurú de internet especializado en la tecnología y la vanguardia futurista. Usted tiene puesto el dedo en el pulso de la fibra óptica, usted percibe hacia dónde van los vientos del wi-fi. Usted es el César Millán de los drones y los robots. A usted no lo van a automatizar sin su consentimiento. Usted sabe qué y cómo viene la jugada de la automatización." }
+];
+
+/* ===== A partir de aquí no hace falta tocar nada ===== */
+var LETTERS = ["A", "B", "C"];
+var current = 0, points = [];
+var $ = function (id) { return document.getElementById(id); };
+
+function show() {
+  var item = QUESTIONS[current];
+  $("count").textContent = "Pregunta " + (current + 1) + " de " + QUESTIONS.length;
+  $("fill").style.width = (current / QUESTIONS.length * 100) + "%";
+  $("q").textContent = item.q;
+  var list = $("opts");
+  list.innerHTML = "";
+  item.a.forEach(function (txt, i) {
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    var l = document.createElement("span");
+    l.className = "letter";
+    l.textContent = LETTERS[i];
+    var s = document.createElement("span");
+    s.textContent = txt;
+    b.appendChild(l);
+    b.appendChild(s);
+    b.addEventListener("click", function () { choose(b, i + 1); });
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+}
+
+function choose(btn, value) {
+  var all = document.querySelectorAll(".opt");
+  for (var i = 0; i < all.length; i++) { all[i].disabled = true; }
+  btn.classList.add("sel");
+  points.push(value);
+  setTimeout(function () {
+    current++;
+    if (current < QUESTIONS.length) { show(); } else { finish(); }
+  }, 350);
+}
+
+function finish() {
+  var total = points.reduce(function (a, b) { return a + b; }, 0);
+  var res = RESULTS.filter(function (r) { return total <= r.max; })[0];
+  $("fill").style.width = "100%";
+  $("quiz").hidden = true;
+  $("level").textContent = res.level;
+  $("score").textContent = "Sumó " + total + " puntos de " + (QUESTIONS.length * 3) + ".";
+  $("text").textContent = res.text;
+  $("result").hidden = false;
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: "guru-completado", title: "Test gurú completado", event: true });
+  }
+  window.scrollTo(0, 0);
+}
+
+$("again").addEventListener("click", function () {
+  current = 0; points = [];
+  $("result").hidden = true;
+  $("quiz").hidden = false;
+  show();
+});
+
+show();
+</script>
+</body>
+</html>
