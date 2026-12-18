@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuál es su nivel de espíritu navideño?</title>
+<meta name="description" content="Cinco preguntas para medir cuánto espíritu navideño lleva dentro.">
+<meta property="og:title" content="¿Cuál es su nivel de espíritu navideño?">
+<meta property="og:description" content="Cinco preguntas para medir cuánto espíritu navideño lleva dentro.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#e8ecf0; --card:#ffffff; --ink:#111b26; --muted:#56636f; --line:#c9d1d9;
+  --accent:#b3261e; --accent-ink:#ffffff; --pick:#fbeceb;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0e161e; --card:#17222d; --ink:#e7ecf1; --muted:#9aa8b5; --line:#2c3b49;
+    --accent:#ff7468; --accent-ink:#1a0b09; --pick:#2b1f22;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  display:flex;justify-content:center;padding:28px 16px 40px}
+main{width:100%;max-width:640px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.15;font-weight:700;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 22px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.count{color:var(--muted);font-size:14px;margin:0 0 18px}
+h2{font-size:20px;line-height:1.35;font-weight:600;margin:0 0 18px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{width:100%;text-align:left;font:inherit;color:inherit;background:transparent;
+  border:1.5px solid var(--line);border-radius:8px;padding:13px 14px;cursor:pointer;
+  display:flex;gap:12px;align-items:flex-start;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible,.back:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.sel{border-color:var(--accent);background:var(--pick)}
+.letter{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;
+  display:grid;place-items:center;font-weight:600;font-size:14px;margin-top:1px}
+.opt.sel .letter{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stamp{display:inline-block;font-size:clamp(22px,5.5vw,30px);line-height:1.15;font-weight:700;
+  color:var(--accent);border:3px solid var(--accent);border-radius:6px;padding:8px 14px;
+  transform:rotate(-2deg);margin:4px 0 18px}
+.score{color:var(--muted);margin:0 0 14px;font-size:15px}
+.text{margin:0 0 22px;max-width:60ch}
+.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;
+  border-radius:8px;padding:12px 20px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.back{display:inline-block;margin-top:20px;color:var(--muted);font-size:15px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.bar i,.opt{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>¿Cuál es su nivel de espíritu navideño?</h1>
+  <p class="sub">Cinco preguntas para medir cuánto espíritu navideño lleva dentro.</p>
+
+  <section class="card" id="quiz" aria-live="polite">
+    <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+    <p class="count" id="count"></p>
+    <h2 id="q"></h2>
+    <ul class="opts" id="opts"></ul>
+  </section>
+
+  <section class="card" id="result" hidden aria-live="polite">
+    <div class="stamp" id="level"></div>
+    <p class="score" id="score"></p>
+    <p class="text" id="text"></p>
+    <button class="btn" id="again" type="button">Hacer el test de nuevo</button>
+  </section>
+
+  <a class="back" href="../">Ver más tests</a>
+</main>
+<script data-goatcounter="https://elotroduarte.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* ============================================================
+   TEXTOS DEL TEST: aquí puede editar preguntas, respuestas y
+   resultados. Respete las comillas " " y las comas al final
+   de cada elemento.
+   Las respuestas van en orden: la primera vale 1 punto (A),
+   la segunda 2 puntos (B) y la tercera 3 puntos (C).
+   ============================================================ */
+var QUESTIONS = [
+  { q: "Para usted, ¿qué constituye una buena fiesta? O mejor dicho, ¿cuánto quórum mínimo requiere una fiesta para considerarse una fiesta?",
+    a: [
+      "Entre menos mejor. Si acaso tres o cuatro, y ya de los más cercanos.",
+      "Sí tiene que haber gente, bullicio; no una multitud, pero pues varios: ocho, diez mínimo.",
+      "No importa la cantidad, porque la fiesta soy yo."
+    ] },
+  { q: "La parentela reunida en un lugar es una cosa complicada: de pronto parecen las tribus de personajes de Lord of the Rings o GoT. Cuando se reúne su clan completo, ¿hacia quiénes tiende a orbitar usted?",
+    a: [
+      "Se acerca más a los tíos y tías excéntricos, al que estuvo en el tambo o a la que estuvo en la guerrilla.",
+      "Tiende más bien a andar por todos los grupos, a repartirse por igual. Incluso si le toca platicar con los sobrinos, le echa ganas.",
+      "Se ha dado cuenta de que está orbitando a los jerarcas, los más antiguos, los venerables de la tribu."
+    ] },
+  { q: "Llega el momento de los regalos. Pero no de recibirlos. Tampoco de darlos. Sino el momento previo: el de forrarlos. ¿Cuál suele ser su elección de empaque?",
+    a: [
+      "Al natural, para qué forrar. Que se den de santos que les tocó algo.",
+      "Una bolsita alusiva a la temporada.",
+      "No son envolturas, son estructuras ingenieriles y complejas, son origamis cinta negra."
+    ] },
+  { q: "Esta es una pregunta cuantitativa. Aunque no sepa la cifra exacta, más o menos, ¿cuántos suéteres navideños tiene en su guardarropa?",
+    a: [
+      "Si acaso uno, y fue un regalo; o es el más abrigador.",
+      "Dos o tres: uno sí está chistoso y pues es solo una vez al año.",
+      "Yo no distingo: mis suéteres tienen algo festivo, algo jocoso, y sirven perfecto para Navidad."
+    ] },
+  { q: "Complete la siguiente oración con la frase que más representa su sentir: «Las vacaciones son el momento perfecto para…»",
+    a: [
+      "…ponerse al corriente con la cuenta pendiente de sueño y ahorrar agua, jabón y shampoo lo más posible.",
+      "…comer hasta hartarse, quizá regalarse alguna cosa.",
+      "…ver parientes, reconectar con amigos, organizar un viaje en familia."
+    ] }
+];
+
+/* RESULTADOS: "max" es el puntaje máximo que corresponde a cada uno.
+   Con 5 preguntas el total va de 5 a 15:
+   hasta 8 = primer resultado, de 9 a 11 = segundo, de 12 a 15 = tercero. */
+var RESULTS = [
+  { max: 8, level: "Espíritu de Krampus",
+    text: "Usted es el mismísimo espíritu de Krampus. Esta temporada no es para regalar y sonreír, sino para ajustar cuentas y repartir castigos. Qué villancicos, qué panderetas ni castañuelas ni qué nada: ridiculeces y excusas, falsedades y cortinas de humo para evadir la realidad. A usted el Grinch y Scrooge le dicen: “bájele, anímese, conviva”. Y pues… sí, ora sí que bájele tantito." },
+  { max: 11, level: "Espíritu del elfo servicial",
+    text: "Usted es el espíritu del elfo servicial. A usted que le indiquen el camino a los romeritos y el bacalao. Dadas esas condiciones, va, ok, se pone la nariz de reno, se suma a la dinámica de arrullar al chamaquito santo y hasta posa para las fotos. No le va a hacer el feo al intercambio, siempre y cuando sepa que la tutsibota está prohibida. Para eso hizo un guardadito y, si no, para eso sacó su tarjeta de crédito de alguna de esas instituciones financieras usureras." },
+  { max: 15, level: "Espíritu protagonista del pesebre",
+    text: "Usted es el espíritu protagonista del pesebre. Usted es el motor y la turbina que hace llover nieve artificial. Quizá durante todo el año no lo parezca, pero ahora, esta semana, usted se transforma no en una persona sino en una vibra. Usted, como Mariah Carey, se sacude el polvo de 11 meses de demasiada vida diaria y entra en modo mágico musical." }
+];
+
+/* ===== A partir de aquí no hace falta tocar nada ===== */
+var LETTERS = ["A", "B", "C"];
+var current = 0, points = [];
+var $ = function (id) { return document.getElementById(id); };
+
+function show() {
+  var item = QUESTIONS[current];
+  $("count").textContent = "Pregunta " + (current + 1) + " de " + QUESTIONS.length;
+  $("fill").style.width = (current / QUESTIONS.length * 100) + "%";
+  $("q").textContent = item.q;
+  var list = $("opts");
+  list.innerHTML = "";
+  item.a.forEach(function (txt, i) {
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    var l = document.createElement("span");
+    l.className = "letter";
+    l.textContent = LETTERS[i];
+    var s = document.createElement("span");
+    s.textContent = txt;
+    b.appendChild(l);
+    b.appendChild(s);
+    b.addEventListener("click", function () { choose(b, i + 1); });
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+}
+
+function choose(btn, value) {
+  var all = document.querySelectorAll(".opt");
+  for (var i = 0; i < all.length; i++) { all[i].disabled = true; }
+  btn.classList.add("sel");
+  points.push(value);
+  setTimeout(function () {
+    current++;
+    if (current < QUESTIONS.length) { show(); } else { finish(); }
+  }, 350);
+}
+
+function finish() {
+  var total = points.reduce(function (a, b) { return a + b; }, 0);
+  var res = RESULTS.filter(function (r) { return total <= r.max; })[0];
+  $("fill").style.width = "100%";
+  $("quiz").hidden = true;
+  $("level").textContent = res.level;
+  $("score").textContent = "Sumó " + total + " puntos de " + (QUESTIONS.length * 3) + ".";
+  $("text").textContent = res.text;
+  $("result").hidden = false;
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: "navidad-completado", title: "Test navidad completado", event: true });
+  }
+  window.scrollTo(0, 0);
+}
+
+$("again").addEventListener("click", function () {
+  current = 0; points = [];
+  $("result").hidden = true;
+  $("quiz").hidden = false;
+  show();
+});
+
+show();
+</script>
+</body>
+</html>
